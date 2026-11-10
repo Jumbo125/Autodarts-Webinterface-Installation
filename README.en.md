@@ -105,8 +105,7 @@ The Raspberry Pi 4 version is designed as a **headless system**.
 Only the following need to be connected:
 
 - the cameras
-- optionally a LAN cable
-- or a compatible Wi-Fi stick
+- for network access, either an Ethernet cable, built-in Wi-Fi (with the access point disabled), or a compatible USB Wi-Fi adapter (with the access point enabled)
 
 Since the Raspberry Pi 4 runs without a graphical interface, it is operated from an external device, for example:
 
@@ -121,7 +120,7 @@ Since the Raspberry Pi 4 runs without a graphical interface, it is operated from
   <img src="docs/images/Raspberry_Pi_5_installation.jpg" alt="Autodarts Raspberry Images Preview" width="30%">
 </p>
 
-Die Raspberry Pi 5 version is intended as a **full installation with a graphical user interface**.
+The Raspberry Pi 5 version is intended as a **full installation with a graphical user interface**.
 
 **NEW: Headless mode can now be enabled directly in the web panel, so both operating modes are possible!**
 
@@ -130,7 +129,7 @@ Required components:
 - Monitor
 - Mouse
 - Keyboard
-- WLAN dongle or LAN cable
+- Network connection via Ethernet cable, built-in Wi-Fi (with the access point disabled), or USB Wi-Fi adapter (with the access point enabled)
 
 After startup, Autodarts opens automatically in the browser.
 
@@ -155,7 +154,7 @@ The Raspberry Pi 4 is not powerful enough for this use case to provide a smooth 
 
 ### Network and initial configuration
 
-When the Raspberry Pi starts, an **access point** is automatically created.
+By default, an **access point** is created when the Raspberry Pi starts. **Since web panel version 2.200, the access point can alternatively be disabled in the web panel.** The Raspberry Pi's built-in Wi-Fi can then be used to connect to your home network – **without an additional USB Wi-Fi adapter**.
 
 **Default credentials**
 
@@ -167,11 +166,13 @@ When the Raspberry Pi starts, an **access point** is automatically created.
   - Name: Autodart
   - Password: Autodarts1234
 
-After connecting to this Wi-Fi, the web interface can be accessed in the browser at:
+While the access point is enabled, connect to its Wi-Fi network and open the web interface at:
 
 `http://10.77.0.1`
 
-**IMPORTANT:** Only connect to the access point for configuration, not for playing. For playing, switch back to your normal home/internet Wi-Fi.
+**IMPORTANT:** Use the access point for configuration only, not for playing. For gameplay, switch back to your usual home/internet Wi-Fi.
+
+**With the access point disabled:** The `Autodartsinstall1` Wi-Fi network and `http://10.77.0.1` access via that network are no longer available. Instead, open the web interface using the Raspberry Pi's address on your home network. **Before disabling the access point, make sure the Raspberry Pi is connected to your home network and can be reached through it.**
 
 Optionally, you can scan **QR_Code_1** to connect and **QR_Code_2** to open the web interface.  
 The QR code layout is designed so it can be printed and attached to the camera arm. See the download link.
@@ -192,12 +193,16 @@ Changing the access point name is only necessary if multiple dartboards (Raspber
 
 ### Connection to your home network
 
-If the Raspberry Pi should be connected to your home Wi-Fi or the internet via Wi-Fi, an **external Wi-Fi antenna or USB Wi-Fi stick** is required.
+**New since web panel version 2.200:** A USB Wi-Fi adapter is **no longer always required**. You can choose between two modes:
 
-The internal Wi-Fi chip of the Raspberry Pi is already used for the access point.  
-If you use a **LAN cable**, no additional Wi-Fi stick is needed.
+1. **Access point enabled (default):** The built-in Wi-Fi chip is used for the access point. To connect to your home network via Wi-Fi at the same time, you need an additional **compatible USB Wi-Fi adapter**. Alternatively, you can connect to your home network using an **Ethernet cable**.
+2. **Access point disabled:** The built-in Wi-Fi chip can connect directly to your **home Wi-Fi network**. **No USB Wi-Fi adapter is needed.** Configuration and access then take place through your home network instead of the Autodarts setup Wi-Fi.
 
-**Recommended Wi-Fi dongles**
+**Important:** Before disabling the access point, establish a working home network connection and ensure the Raspberry Pi remains accessible.
+
+**Recommendation for less experienced users:** The easiest option is to **keep the access point enabled** and connect the Raspberry Pi to your home network using a **USB Wi-Fi adapter or an Ethernet cable**. This keeps the separate Autodarts setup Wi-Fi available for configuration and troubleshooting – even if the home network connection stops working. Disabling the access point is a convenient alternative for more experienced users who prefer not to use additional hardware.
+
+**Recommended USB Wi-Fi adapters (only if needed, e.g. to run the access point and home Wi-Fi simultaneously)**
 
 1. **BrosTrend AC650 Linux USB Wi-Fi Stick**
 2. **AR9271 NetCard**  
@@ -253,6 +258,7 @@ The web interface provides numerous functions for setup, diagnostics, and operat
 **General features**
 
 - easy connection to a Wi-Fi network
+- since version 2.200: disable the access point in the web panel to use built-in Wi-Fi for your home network
 - checking Wi-Fi/LAN connection for stability, packet loss, and speed
 - direct access to the dartboard manager, even if it is not yet linked to an Autodarts account
 - switching between different versions

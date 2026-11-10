@@ -114,8 +114,7 @@ Es werden **kein Monitor, keine Maus und keine Tastatur** benötigt.
 Angeschlossen werden lediglich:
 
 - die Kameras
-- optional ein LAN-Kabel
-- oder ein kompatibler WLAN-Stick
+- für die Netzwerkverbindung wahlweise ein LAN-Kabel, das interne WLAN (bei deaktiviertem Access Point) oder ein kompatibler USB-WLAN-Stick (bei aktiviertem Access Point)
 
 Da der Raspberry Pi 4 ohne grafische Oberfläche betrieben wird, erfolgt die Bedienung über ein externes Gerät, zum Beispiel:
 
@@ -137,7 +136,7 @@ Hierfür werden benötigt:
 - Monitor
 - Maus
 - Tastatur
-- WLAN-Dongle oder LAN-Kabel
+- Netzwerkverbindung über LAN-Kabel, internes WLAN (bei deaktiviertem Access Point) oder USB-WLAN-Stick (bei aktiviertem Access Point)
 
 Nach dem Start öffnet sich Autodarts automatisch im Browser.
 
@@ -162,7 +161,7 @@ Der Raspberry Pi 4 ist für diese Anwendung nicht leistungsstark genug, um dauer
 
 ### Netzwerk und Erstkonfiguration
 
-Beim Start des Raspberry Pi wird automatisch ein **Access Point** erstellt.
+Beim Start des Raspberry Pi wird standardmäßig ein **Access Point** erstellt. **Seit Webpanel-Version 2.200 lässt sich dieser im Webpanel alternativ deaktivieren.** Dann kann der integrierte WLAN-Chip des Raspberry Pi für die Verbindung mit dem Heimnetzwerk verwendet werden – **ohne zusätzlichen USB-WLAN-Stick**.
 
 **Standard-Zugangsdaten**
 
@@ -174,11 +173,13 @@ Sollte jemand mal den Anmeldenamen für installationen etc. benötigen. Erst sei
   - Name: Autodart
   - Pw: Autodarts1234
 
-Nach dem Verbinden mit diesem WLAN ist die Weboberfläche im Browser unter folgender Adresse erreichbar:
+Solange der Access Point aktiviert ist, ist die Weboberfläche nach dem Verbinden mit diesem WLAN unter folgender Adresse erreichbar:
 
 `http://10.77.0.1`
 
-**WICHTIG:** Mit dem Access Point nur zum Konfigurieren verbinden, nicht zum Spielen. Zum Spielen bitte wieder auf das Internet-/Heim-WLAN wechseln.
+**WICHTIG:** Den Access Point nur zur Konfiguration verwenden, nicht zum Spielen. Zum Spielen bitte wieder auf das Internet-/Heim-WLAN wechseln.
+
+**Bei deaktiviertem Access Point:** Das WLAN `Autodartsinstall1` und die Adresse `http://10.77.0.1` für diesen Zugang stehen dann nicht mehr zur Verfügung. Die Weboberfläche wird stattdessen über die Netzwerkadresse des Raspberry Pi im Heimnetz aufgerufen. **Vor dem Abschalten sicherstellen, dass der Raspberry Pi mit dem Heimnetz verbunden ist und darüber erreicht werden kann.**
 
 Optional kann man zum Verbinden den **QR_Code_1** scannen und zum Öffnen der Weboberfläche **QR_Code_2**.  
 Der QR-Code ist so konzipiert, dass man ihn drucken und auf den Kameraarm kleben kann. Siehe Download-Link.
@@ -198,12 +199,16 @@ Das Ändern des Access Points ist nur bei mehreren Dartboards (Raspis) im gleich
 
 ### Verbindung mit dem Heimnetzwerk
 
-Wenn der Raspberry Pi per WLAN mit dem Heimnetzwerk oder dem Internet verbunden werden soll, ist eine **externe WLAN-Antenne bzw. ein USB-WLAN-Stick** erforderlich.
+**Neu seit Webpanel-Version 2.200:** Ein USB-WLAN-Stick ist **nicht mehr grundsätzlich erforderlich**. Es gibt zwei Möglichkeiten:
 
-Der interne WLAN-Chip des Raspberry Pi wird bereits für den Access Point verwendet.  
-Bei einer Verbindung per **LAN-Kabel** ist kein zusätzlicher WLAN-Stick notwendig.
+1. **Access Point aktiviert (Standard):** Der interne WLAN-Chip wird für den Access Point verwendet. Für eine gleichzeitige Verbindung mit dem Heimnetz per WLAN wird zusätzlich ein **kompatibler USB-WLAN-Stick** benötigt. Alternativ kann das Heimnetz per **LAN-Kabel** verbunden werden.
+2. **Access Point deaktiviert:** Der interne WLAN-Chip kann direkt für das **Heim-WLAN** verwendet werden. **Ein USB-WLAN-Stick ist dafür nicht notwendig.** Die Einrichtung und der Zugriff erfolgen dann über das Heimnetz und nicht mehr über das Autodarts-Installations-WLAN.
 
-**Empfohlene WLAN-Dongles**
+**Wichtig:** Vor dem Deaktivieren des Access Points eine funktionierende Verbindung zum Heimnetz herstellen bzw. die Erreichbarkeit des Raspberry Pi sicherstellen.
+
+**Empfehlung für weniger erfahrene Benutzer:** Am einfachsten ist es, den **Access Point aktiviert zu lassen** und den Raspberry Pi über einen **USB-WLAN-Stick oder ein LAN-Kabel** mit dem Heimnetzwerk zu verbinden. So bleibt das separate Autodarts-Installations-WLAN für die Konfiguration und Fehlersuche verfügbar – auch wenn die Verbindung zum Heimnetz einmal nicht funktioniert. Das Deaktivieren des Access Points ist eine praktische Alternative für erfahrenere Benutzer, die auf zusätzliche Hardware verzichten möchten.
+
+**Empfohlene WLAN-Dongles (nur bei Bedarf, z. B. für Access Point und Heim-WLAN gleichzeitig)**
 
 1. **BrosTrend AC650 Linux USB WLAN-Stick**
 2. **AR9271 NetCard**  
@@ -259,6 +264,7 @@ Die Weboberfläche bietet zahlreiche Funktionen zur Einrichtung, Diagnose und Be
 **Allgemeine Funktionen**
 
 - einfache Verbindung mit einem WLAN-Netzwerk
+- seit Version 2.200: Access Point im Webpanel deaktivieren, um das interne WLAN für das Heimnetz zu verwenden
 - Prüfung der WLAN-/LAN-Verbindung auf Stabilität, Paketverluste und Geschwindigkeit
 - direkter Zugriff auf den Dartboardmanager, auch wenn dieser noch nicht mit einem Autodarts-Account verknüpft ist
 - Wechsel zwischen verschiedenen Versionen
