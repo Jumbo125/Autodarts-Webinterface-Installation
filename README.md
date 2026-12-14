@@ -6,7 +6,7 @@
 
 ---
 
-<h2 align="center">🚀 Autodarts 2.0 – One-Click-Installation</h2>
+<h2 align="center">🚀 Autodarts 3.0 und Höher – One-Click-Installation</h2>
 
 <p align="center">
   <strong>Für alle, die noch eine ältere Autodarts-Version verwenden:</strong><br>
