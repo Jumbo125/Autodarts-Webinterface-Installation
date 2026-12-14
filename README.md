@@ -10,7 +10,6 @@
 
 <p align="center">
   <strong>Für alle, die noch eine ältere Autodarts-Version verwenden:</strong><br>
-  Hier erfährst du, wie du Autodarts 2.0 mit nur einem Klick installieren kannst.
 </p>
 
 <p align="center">
