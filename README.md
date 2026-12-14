@@ -15,7 +15,6 @@
 
 <p align="center">
   <a href="https://youtu.be/E55NIZKzLyM?si=zCe3rvS-UROSinny">
-    <img src="https://img.youtube.com/vi/E55NIZKzLyM/hqdefault.jpg" alt="Videoanleitung: Autodarts 2.0 One-Click-Installation" width="300">
   </a>
 </p>
 
