@@ -73,7 +73,8 @@ Dieses Projekt stellt vorbereitete Images für **Raspberry Pi 3**, **Raspberry P
 - **Raspberry Pi 3**: **Neu!** Headless-Installation mit **Autodarts 3.0** (64-Bit, Debian 13 Trixie). Ohne angeschlossenen Bildschirm; mit aktiver Treffererkennung, Caller und WLED getestet.  
   **[download_LINK](https://autodarts-pi3-download.peter-2b8.workers.dev/))**
 
-- **Raspberry Pi 4**: Headless-Installation inklusive QR-Codes. **Jetzt auch mit Monitor nutzbar:** Die Anzeige kann vereinfacht werden, damit das System weniger belastet wird. Aufwendige Animationen, z. B. fliegende Darts und bewegte Score-Effekte, werden dabei nicht oder nur vereinfacht dargestellt.  
+- **Raspberry Pi 4**: Headless-Installation inklusive QR-Codes. **Jetzt auch mit Monitor nutzbar:**  
+„Mit Monitor ist das Setup nur empfehlenswert, wenn man Abstriche bei Tempo und Optik in Kauf nimmt. Damit es rund läuft, muss der Monitor nach der Installation im Webpanel aktiviert und die Extension ‚Autodarts Layouts‘ zum Deaktivieren der Animationen genutzt werden.“
   **[download_LINK](https://autodarts-pi4-download.peter-2b8.workers.dev/download)**
   
 - **Raspberry Pi 5**: Full-Installation mit grafischer Oberfläche inklusive QR-Codes  
