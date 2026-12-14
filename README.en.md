@@ -6,16 +6,14 @@
 
 ---
 
-<h2 align="center">🚀 Autodarts 2.0 – One-Click Installation</h2>
+<h2 align="center">🚀 Autodarts 3.0 and higher – One-Click Installation</h2>
 
 <p align="center">
   <strong>For everyone still running an older version of Autodarts:</strong><br>
-  Learn how to install Autodarts 2.0 with just one click.
 </p>
 
 <p align="center">
   <a href="https://youtu.be/E55NIZKzLyM?si=zCe3rvS-UROSinny">
-    <img src="https://img.youtube.com/vi/E55NIZKzLyM/hqdefault.jpg" alt="Video tutorial: Autodarts 2.0 one-click installation" width="300">
   </a>
 </p>
 
@@ -24,7 +22,7 @@
 </p>
 
 <p align="center">
-  ✅ <strong>Important for new installations:</strong> The currently available download images are already configured for <strong>Autodarts 2.0</strong>. No additional installation is required.
+  ✅ <strong>Important for new installations:</strong> The download images already include a preconfigured <strong>Autodarts</strong> installation. The new Raspberry Pi 3 image comes with <strong>Autodarts 3.0</strong>. No additional installation is required.
 </p>
 
 ---
@@ -40,11 +38,11 @@
 </h2>
 
 <p align="center">
-  Prepared Raspberry Pi images for <strong>Autodarts</strong> on <strong>Raspberry Pi 4</strong> and <strong>Raspberry Pi 5</strong>.
+  Prepared <strong>Autodarts</strong> images for <strong>Raspberry Pi 3</strong>, <strong>Raspberry Pi 4</strong> and <strong>Raspberry Pi 5</strong>.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Raspberry%20Pi-4%20%26%205-C51A4A" alt="Raspberry Pi 4 & 5">
+  <img src="https://img.shields.io/badge/Raspberry%20Pi-3%20%7C%204%20%7C%205-C51A4A" alt="Raspberry Pi 3, 4 & 5">
   <img src="https://img.shields.io/badge/Autodarts-Ready-success" alt="Autodarts Ready">
   <img src="https://img.shields.io/badge/Webpanel-Included-blue" alt="Webpanel Included">
   <img src="https://img.shields.io/badge/License-All%20Rights%20Reserved-black" alt="All Rights Reserved">
@@ -64,12 +62,16 @@
 
 ### Description
 
-This project provides two preconfigured images for **Raspberry Pi 4** and **Raspberry Pi 5**, specially optimized for use with **Autodarts**.
+This project provides preconfigured images for **Raspberry Pi 3**, **Raspberry Pi 4** and **Raspberry Pi 5**, tailored for use with **Autodarts**.
 
 **ADDITIONAL NOTE: Please update the web panel as soon as possible whenever a new version is available so you always have the latest features.**
 
-- **Raspberry Pi 4**: Headless installation including QR codes
- **[download_LINK](https://autodarts-pi4-download.peter-2b8.workers.dev/download)**
+- **Raspberry Pi 3**: **New!** Headless installation with **Autodarts 3.0** (64-bit, Debian 13 Trixie). No connected screen required; tested with active dart detection, Caller and WLED.  
+  **[download_LINK](https://autodarts-pi3-download.peter-2b8.workers.dev/download)**
+
+- **Raspberry Pi 4**: Headless installation including QR codes. **Now also usable with a monitor:** 
+"I only recommend this setup with a monitor if you don't mind sacrificing some speed and visual appeal. For smooth performance, be sure to activate the monitor in the web panel after installing and use the 'Autodarts Layouts' extension to turn off animations."
+  **[download_LINK](https://autodarts-pi4-download.peter-2b8.workers.dev/download)**
   
 - **Raspberry Pi 5**: Full installation with graphical user interface including QR codes  
   Autodarts starts automatically when the system boots, so the setup is ready to use immediately.
@@ -95,19 +97,30 @@ This project provides two preconfigured images for **Raspberry Pi 4** and **Rasp
 
 ### Supported systems
 
-#### Raspberry Pi 4 – Headless installation
+#### Raspberry Pi 3 – Headless installation
+
+The **Raspberry Pi 3** can run **Autodarts 3.0** without an attached monitor. You can operate it from another device, such as a smartphone, tablet or PC.
+
+In a real-world test, automatic dart detection worked while playing, alongside **Caller and WLED**. Because the Pi 3 has less processing headroom, **headless operation** is the intended setup.
+
+To get started, you need the cameras and a working network connection.
+
+#### Raspberry Pi 4 – Headless or monitor operation
 <p align="left">
   <img src="docs/images/Raspberry_Pi_4_installation.jpg" alt="Autodarts Raspberry Images Preview" width="20%">
 </p>
-The Raspberry Pi 4 version is designed as a **headless system**.  
-**No monitor, mouse, or keyboard** is required.
+The **Raspberry Pi 4** can still be used as a **headless system**. In this mode, **no monitor, mouse or keyboard** is required.
 
-Only the following need to be connected:
+**New: Using a monitor is now possible too.** For smoother visuals, demanding on-screen effects are reduced. For example, flying darts and animated score changes appear without their usual movement. **Scores and key match information remain visible.** This makes the display simpler and reduces the workload. Some delays when navigating may still occur on a Pi 4.
+
+For **headless operation**, only the following components are needed:
 
 - the cameras
 - for network access, either an Ethernet cable, built-in Wi-Fi (with the access point disabled), or a compatible USB Wi-Fi adapter (with the access point enabled)
 
-Since the Raspberry Pi 4 runs without a graphical interface, it is operated from an external device, for example:
+For **monitor operation**, add a connected display.
+
+**In headless mode**, you can operate the system from another device, for example:
 
 - tablet
 - notebook
@@ -137,13 +150,20 @@ After startup, Autodarts opens automatically in the browser.
 
 ### Hardware requirements
 
+#### Raspberry Pi 3
+
+- **1 GB RAM** (standard Raspberry Pi 3 configuration)
+- **headless mode** without a monitor intended
+- adequate cooling recommended
+
 #### Raspberry Pi 4
 
-- at least **2 GB RAM**
+- at least **2 GB RAM** for headless operation
+- **4 GB RAM recommended** for monitor use (tested configuration)
 - **active cooling required**
 
 **Note:**  
-The Raspberry Pi 4 is not powerful enough for this use case to provide a smooth graphical user interface permanently. For that reason, this version is intentionally designed as a headless setup.
+Headless operation remains the most resource-efficient choice for the Raspberry Pi 4. **Autodarts can also be displayed on a monitor** with simplified visuals: demanding animations are removed or significantly reduced. This lowers the browser workload, although navigating the interface may still feel slower than on more powerful hardware.
 
 #### Raspberry Pi 5
 
